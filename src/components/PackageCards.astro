@@ -1,0 +1,20 @@
+---
+// The three game-day packages as cards, each linking to the order form with that package chosen.
+import { packages, PRICE_NOTE } from '../data/catalogue.js';
+import { link } from '../site.js';
+---
+
+<div class="package-grid">
+  {packages.map((pkg) => (
+    <article class={`package${pkg.featured ? ' is-featured' : ''}`}>
+      <p class="label">{pkg.tagline}</p>
+      <h3>{pkg.name}</h3>
+      <p class="package-price">{pkg.price}<span> / athlete</span></p>
+      <ul>
+        {pkg.items.map((item) => <li>{item}</li>)}
+      </ul>
+      <a class={`pill${pkg.featured ? ' pill-solid' : ''}`} href={link(`/contact?type=order&package=${pkg.id}`)}>Order {pkg.name}</a>
+    </article>
+  ))}
+</div>
+<p class="small">{PRICE_NOTE}</p>

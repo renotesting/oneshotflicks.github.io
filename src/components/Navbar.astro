@@ -1,0 +1,24 @@
+---
+import NavToggle from './NavToggle.jsx';
+import { NAV_LINKS } from './navLinks.js';
+import { link, site } from '../site.js';
+
+const links = NAV_LINKS.map((item) => ({ ...item, href: link(item.href) }));
+const bookHref = link('/contact');
+---
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href={link('/')}>
+      <span class="wordmark-dot" aria-hidden="true"></span>
+      {site.name}
+    </a>
+    <nav aria-label="Primary">
+      <ul class="menu">
+        {links.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="pill pill-solid topbar-cta" href={bookHref}>Order or book</a>
+    <NavToggle client:load links={[...links, { href: bookHref, label: 'Order or book' }, { href: link('/subscribe'), label: 'Newsletter' }]} />
+  </div>
+</header>

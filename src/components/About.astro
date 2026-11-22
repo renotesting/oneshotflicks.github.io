@@ -1,0 +1,31 @@
+---
+// Written in Samuel's voice. Keep it to his first name: no surname, school or grade.
+import { site } from '../site.js';
+
+const kit = ['Canon EOS R6 Mark II', 'RF 70–200mm f/2.8 for action', 'RF 24–105mm f/2.8 for teams and portraits', '4K/60 video and slow motion'];
+---
+<section class="block about" id="about" aria-labelledby="about-heading">
+  <header class="block-head">
+    <p class="label">05 / About</p>
+    <h2 id="about-heading">Hi, I'm {site.owner}.</h2>
+  </header>
+  <div class="about-body">
+    <div>
+      <p class="statement">
+        I'm a Calgary high-school student who'd rather be courtside with a camera than
+        anywhere else. {site.name} is how I turn that into photos athletes
+        <em>actually want to keep</em>.
+      </p>
+      <p class="block-lead">
+        I know these sports and the people playing them, so I know when the big moment is
+        coming. My parents help run the business side: permissions, payments and receipts.
+      </p>
+    </div>
+    <div>
+      <p class="label">In the bag</p>
+      <ul class="kit">
+        {kit.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

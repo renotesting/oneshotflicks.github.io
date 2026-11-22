@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import PackageCards from '../components/PackageCards.astro';
+import { addOns, teamProducts, bookedServices, DELIVERY_TIME } from '../data/catalogue.js';
+import { link, site } from '../site.js';
+---
+
+<BaseLayout
+  title={`Packages and prices | ${site.name}`}
+  description={`Game-day photo packages from $25, highlight reels, trading cards, posters and team packages for Calgary high-school sports.`}
+>
+  <Navbar slot="header" />
+  <section class="page">
+    <header class="block-head">
+      <p class="label">Packages</p>
+      <h1>Packages &amp; prices</h1>
+      <p class="block-lead">
+        Every athlete package starts with a private preview gallery from an approved game.
+        Digital delivery within {DELIVERY_TIME}.
+      </p>
+    </header>
+
+    <PackageCards />
+
+    <div class="price-columns">
+      <section aria-labelledby="addons-heading">
+        <p class="label">Add to any package</p>
+        <h2 id="addons-heading" class="h-sub">Keepsakes</h2>
+        <dl class="price-list">
+          {addOns.map((item) => (
+            <div>
+              <dt>{item.name}{item.note && <span>{item.note}</span>}</dt>
+              <dd>{item.price}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section aria-labelledby="team-heading">
+        <p class="label">Teams, coaches &amp; schools</p>
+        <h2 id="team-heading" class="h-sub">Team projects</h2>
+        <dl class="price-list">
+          {teamProducts.map((item) => (
+            <div>
+              <dt>{item.name}</dt>
+              <dd>{item.price}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="small">Each team project lists the games, hours, number of photos, video length and delivery date up front.</p>
+        <p><a class="pill" href={link('/contact?type=team')}>Ask about a team package</a></p>
+      </section>
+    </div>
+
+    <section class="booked" aria-labelledby="booked-heading">
+      <p class="label">By booking</p>
+      <h2 id="booked-heading" class="h-sub">Portraits &amp; recruiting video</h2>
+      <div class="booked-grid">
+        {bookedServices.map((service) => (
+          <article>
+            <h3>{service.name}</h3>
+            <p>{service.note}</p>
+            <p class="small">Quoted per booking.</p>
+          </article>
+        ))}
+      </div>
+      <p><a class="pill pill-solid" href={link('/contact?type=portraits')}>Book a session</a></p>
+    </section>
+
+    <section class="fine-print" aria-labelledby="fine-heading">
+      <h2 id="fine-heading" class="label">Good to know</h2>
+      <ul>
+        <li>Payment is by Interac e-transfer. Details come with your order confirmation, and a receipt follows payment.</li>
+        <li>Your purchase includes a personal-use licence: download, print and share with family and friends. {site.name} keeps the copyright, and commercial use needs written permission. <a href={link('/families#licence')}>Details</a>.</li>
+        <li>Highlight reels use music licensed for the purpose, never chart songs pulled from social media.</li>
+        <li>Not happy with an edit? Tell me within 7 days of delivery and I'll fix it.</li>
+      </ul>
+    </section>
+  </section>
+  <Footer slot="footer" />
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { newsletterFormUrl } from '../scripts/newsletter.js';
+import { link, site } from '../site.js';
+---
+
+<BaseLayout
+  title={`Newsletter | ${site.name}`}
+  description={`Subscribe to the ${site.name} newsletter for season schedules, new products and launch offers.`}
+  noindex={!newsletterFormUrl}
+>
+  <Navbar slot="header" />
+  <section class="page">
+    <header class="block-head">
+      <p class="label">Newsletter</p>
+      <h1>Stay in the frame</h1>
+      <p class="block-lead">Season schedules, new products and launch offers. No spam, and every email has an unsubscribe link.</p>
+    </header>
+    <div class="panel">
+      {newsletterFormUrl ? (
+        <Fragment>
+          {/* Brevo's hosted form has its own light styling; the frame keeps it readable on the dark page. */}
+          <iframe
+            class="signup-frame"
+            src={newsletterFormUrl}
+            title="Newsletter signup form"
+            loading="lazy"
+          ></iframe>
+          <p class="small"><a href={newsletterFormUrl} target="_blank" rel="noopener">Open the signup form in a new tab</a></p>
+        </Fragment>
+      ) : (
+        <p class="notice">Newsletter signup opens soon. <a href={link('/contact')}>Get in touch</a> in the meantime.</p>
+      )}
+    </div>
+  </section>
+  <Footer slot="footer" />
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+// Shows the contact form when Formspree is configured, otherwise the other ways to get in touch.
+import ContactForm from './ContactForm.jsx';
+import Socials from './Socials.astro';
+import { formspreeEndpoint } from '../scripts/formspree.js';
+
+const { hydrate = 'load' } = Astro.props;
+---
+
+{formspreeEndpoint ? (
+  hydrate === 'visible' ? <ContactForm client:visible /> : <ContactForm client:load />
+) : (
+  <div class="notice">
+    <p>The booking form isn't switched on yet. In the meantime, reach out here:</p>
+    <Socials />
+  </div>
+)}

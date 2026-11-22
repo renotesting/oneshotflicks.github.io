@@ -1,0 +1,34 @@
+---
+import Socials from './Socials.astro';
+import { link, site } from '../site.js';
+
+const year = new Date().getFullYear();
+const years = year > site.since ? `${site.since}–${year}` : `${site.since}`;
+---
+
+<footer class="colophon">
+  <div class="colophon-inner">
+    <p class="colophon-big">
+      Got a big game coming up?
+      <a href={link('/contact')}>Let's get the shot <span aria-hidden="true">→</span></a>
+    </p>
+    <div class="colophon-grid">
+      <div>
+        <p class="label">{site.name}</p>
+        <p>{site.tagline}</p>
+        <Socials />
+      </div>
+      <div>
+        <p class="label">Explore</p>
+        <p><a href={link('/packages')}>Packages &amp; prices</a></p>
+        <p><a href={link('/families')}>For parents &amp; athletes</a></p>
+        <p><a href={link('/contact?type=removal')}>Photo removal request</a></p>
+      </div>
+      <div>
+        <p class="label">Newsletter</p>
+        <p>Season schedules, new products and launch offers, a few times a year. <a href={link('/subscribe')}>Subscribe</a></p>
+      </div>
+    </div>
+    <p class="colophon-meta">&copy; {years} {site.name}. Photos are shared with permission and may not be reused.</p>
+  </div>
+</footer>

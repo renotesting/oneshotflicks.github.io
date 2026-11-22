@@ -1,0 +1,19 @@
+---
+import { sports } from '../data/catalogue.js';
+---
+
+<section class="block" id="sports" aria-labelledby="sports-heading">
+  <header class="block-head">
+    <p class="label">02 / Sports</p>
+    <h2 id="sports-heading">Six sports, one signature shot each</h2>
+  </header>
+  <ol class="sport-grid">
+    {sports.map((sport, index) => (
+      <li>
+        <span class="offer-num">{String(index + 1).padStart(2, '0')}</span>
+        <h3>{sport.name}</h3>
+        <p>{sport.signature}</p>
+      </li>
+    ))}
+  </ol>
+</section>

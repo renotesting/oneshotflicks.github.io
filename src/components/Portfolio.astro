@@ -1,0 +1,46 @@
+---
+// To change the gallery: put photos in src/assets/portfolio/, then edit the imports and list below.
+// Astro resizes and compresses them at build time, so full-size exports are fine.
+// Only use photos whose athletes (and a parent, if under 18) agreed to marketing use, and
+// never name an athlete in `alt` or `sport`: describe the moment instead.
+import { Image } from 'astro:assets';
+import photo1 from '../assets/portfolio/1.jpg';
+import photo2 from '../assets/portfolio/2.jpg';
+import photo3 from '../assets/portfolio/3.jpg';
+import photo4 from '../assets/portfolio/4.jpg';
+import photo5 from '../assets/portfolio/5.jpg';
+import photo6 from '../assets/portfolio/6.jpg';
+
+const photos = [
+  { src: photo1, alt: 'Basketball jump shot (placeholder)', sport: 'Basketball' },
+  { src: photo2, alt: 'Volleyball spike at the net (placeholder)', sport: 'Volleyball' },
+  { src: photo3, alt: 'Badminton jump smash (placeholder)', sport: 'Badminton' },
+  { src: photo4, alt: 'Soccer goal celebration (placeholder)', sport: 'Soccer' },
+  { src: photo5, alt: 'Hockey goalie save (placeholder)', sport: 'Hockey' },
+  { src: photo6, alt: 'Football catch in traffic (placeholder)', sport: 'Football' }
+];
+---
+
+<section class="block" id="work" aria-labelledby="work-heading">
+  <header class="block-head">
+    <p class="label">01 / Work</p>
+    <h2 id="work-heading">Selected frames</h2>
+    <p class="block-lead">Shared with permission. Game galleries themselves are private and only go to the families in them.</p>
+  </header>
+  <div class="masonry">
+    {photos.map((photo, index) => (
+      <figure class="shot">
+        <Image
+          src={photo.src}
+          widths={[400, 800, 1200]}
+          sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw"
+          alt={photo.alt}
+          loading="lazy"
+        />
+        <figcaption class="frame-meta">
+          <span>{String(index + 1).padStart(2, '0')}</span><span>{photo.sport}</span>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
