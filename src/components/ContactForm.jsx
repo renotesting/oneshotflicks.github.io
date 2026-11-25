@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { submitToFormspree } from '../scripts/formspree.js';
 import { CAPTCHA_MESSAGES, isCaptchaRejection, loadRecaptcha, recaptchaSiteKey } from '../scripts/recaptcha.js';
 import { isValidEmail, isNonEmpty } from '../scripts/validation.js';
-import { inquiryTypes, packages, sports } from '../data/catalogue.js';
+import { inquiryTypes, packageLines, packages, sports } from '../data/catalogue.js';
 
 const ROLES = ['Parent or guardian', 'Athlete (18+)', 'Athlete (under 18)', 'Coach or school staff', 'Other'];
 
 const MESSAGE_PROMPTS = {
-  order: 'Which game (teams and date) and which athlete? Add any trading cards or posters you want.',
+  order: 'Which game (teams and date) and which athlete? Want photos and a reel? Order each from the game it was shot at. Add any trading cards or posters too.',
   portraits: 'Who is the session for, which sport, and roughly when?',
   team: 'Which team, how many games or events, and what would you like (photos, video, season package)?',
   video: 'Highlight or recruiting video? Which games, and when do you need it?',
@@ -110,7 +110,7 @@ export default function ContactForm() {
       email: fields.email.trim(),
       phone: fields.phone.trim(),
       ...(!isRemoval && { sport: fields.sport || 'Not specified' }),
-      ...(isOrder && chosenPackage && { package: `${chosenPackage.name} (${chosenPackage.price})` }),
+      ...(isOrder && chosenPackage && { package: `${chosenPackage.name} (${chosenPackage.line}, ${chosenPackage.price})` }),
       message: fields.message.trim(),
       _subject: `${isRemoval ? 'REMOVAL REQUEST' : typeLabel(fields.type)} from ${name}`,
       // Honeypot: Formspree drops submissions where a bot filled this hidden field.
@@ -191,7 +191,13 @@ export default function ContactForm() {
             <label class="field">
               <span>Package</span>
               <select name="package" value={fields.pkg} onChange={update('pkg')}>
-                {packages.map((item) => <option value={item.id}>{item.name} · {item.price}</option>)}
+                {packageLines.map((line) => (
+                  <optgroup label={`${line.name} (${line.label.toLowerCase()})`}>
+                    {packages.filter((item) => item.line === line.id).map((item) => (
+                      <option value={item.id}>{item.name} · {item.price}</option>
+                    ))}
+                  </optgroup>
+                ))}
               </select>
             </label>
           )}

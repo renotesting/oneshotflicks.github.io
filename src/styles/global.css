@@ -454,7 +454,7 @@ em {
 }
 
 .sport-grid h3,
-.package h3,
+.package h4,
 .booked-grid h3,
 .consent-grid h3 {
   margin-top: 0.5rem;
@@ -541,6 +541,8 @@ em {
 }
 
 .h-sub {
+  font-family: var(--font-display);
+  font-weight: 400;
   margin-bottom: 1.25rem;
   font-size: clamp(2rem, 4vw, 2.8rem);
 }
@@ -980,4 +982,37 @@ em {
 .field select option {
   background: var(--bg-raised);
   color: var(--ink);
+}
+
+/* ---------- Package lines (photo / video) ---------- */
+
+.coverage-note {
+  max-width: 44rem;
+  margin: 0 0 2rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 2px solid var(--accent);
+  background: var(--bg-raised);
+  color: var(--ink-soft);
+}
+
+.package-line + .package-line {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.package-line-head {
+  max-width: 40rem;
+  margin-bottom: 1.25rem;
+}
+
+.package-line-head .h-sub {
+  margin-bottom: 0.5rem;
+}
+
+.package-line-head p:last-child {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.package h4 {
+  margin: 0.5rem 0 0;
 }

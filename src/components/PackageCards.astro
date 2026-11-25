@@ -1,20 +1,31 @@
 ---
-// The three game-day packages as cards, each linking to the order form with that package chosen.
-import { packages, PRICE_NOTE } from '../data/catalogue.js';
+// Game-day packages, grouped into the photo line and the video line (Samuel covers each game
+// one way or the other). Each card links to the order form with that package chosen.
+import { COVERAGE_NOTE, packageLines, packages, PRICE_NOTE } from '../data/catalogue.js';
 import { link } from '../site.js';
 ---
 
-<div class="package-grid">
-  {packages.map((pkg) => (
-    <article class={`package${pkg.featured ? ' is-featured' : ''}`}>
-      <p class="label">{pkg.tagline}</p>
-      <h3>{pkg.name}</h3>
-      <p class="package-price">{pkg.price}<span> / athlete</span></p>
-      <ul>
-        {pkg.items.map((item) => <li>{item}</li>)}
-      </ul>
-      <a class={`pill${pkg.featured ? ' pill-solid' : ''}`} href={link(`/contact?type=order&package=${pkg.id}`)}>Order {pkg.name}</a>
-    </article>
-  ))}
-</div>
+<p class="coverage-note">{COVERAGE_NOTE}</p>
+{packageLines.map((line) => (
+  <section class="package-line" aria-labelledby={`line-${line.id}`}>
+    <header class="package-line-head">
+      <p class="label">{line.label}</p>
+      <h3 id={`line-${line.id}`} class="h-sub">{line.name}</h3>
+      <p>{line.intro}</p>
+    </header>
+    <div class="package-grid">
+      {packages.filter((pkg) => pkg.line === line.id).map((pkg) => (
+        <article class={`package${pkg.featured ? ' is-featured' : ''}`}>
+          <p class="label">{pkg.tagline}</p>
+          <h4>{pkg.name}</h4>
+          <p class="package-price">{pkg.price}<span> / athlete</span></p>
+          <ul>
+            {pkg.items.map((item) => <li>{item}</li>)}
+          </ul>
+          <a class={`pill${pkg.featured ? ' pill-solid' : ''}`} href={link(`/contact?type=order&package=${pkg.id}`)}>Order {pkg.name}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+))}
 <p class="small">{PRICE_NOTE}</p>
