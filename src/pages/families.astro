@@ -1,0 +1,82 @@
+---
+// Parent-facing policies: school permission, consent, privacy, licence and photo removal.
+// Plain-language summaries, not legal advice; the signed forms are what count.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { link, site } from '../site.js';
+---
+
+<BaseLayout
+  title={`For parents and athletes | ${site.name}`}
+  description={`How ${site.name} handles school permission, parent consent, private galleries, copyright and photo removal requests.`}
+>
+  <Navbar slot="header" />
+  <section class="page">
+    <header class="block-head">
+      <p class="label">Families</p>
+      <h1>For parents &amp; athletes</h1>
+      <p class="block-lead">
+        Most of the athletes I photograph are under 18, so permission and privacy come before
+        any photo is sold or shared. Here's exactly how that works.
+      </p>
+    </header>
+
+    <ol class="policy">
+      <li id="school">
+        <h2 class="h-sub">The school says yes first</h2>
+        <p>
+          I only shoot and sell from games where the school's athletic director or principal has
+          approved it in writing, including where I can stand. Tournaments and arenas often have their
+          own official photographer, so I check with the organizer before every event. I stay in
+          designated areas and never go onto the field, court or ice for a shot.
+        </p>
+      </li>
+      <li id="consent">
+        <h2 class="h-sub">Two separate permissions</h2>
+        <p>Before I sell photos of an athlete, a parent or guardian signs a short form (and athletes 18 and over sign for themselves):</p>
+        <div class="consent-grid">
+          <article>
+            <p class="label">Form A · needed to order</p>
+            <h3>Photos &amp; private sales</h3>
+            <p>Lets me photograph and film the athlete, show the photos privately to your family, and sell and deliver what you order.</p>
+          </article>
+          <article>
+            <p class="label">Form B · optional</p>
+            <h3>Marketing</h3>
+            <p>Lets me use selected photos on this website, Instagram and samples. Saying no never affects your order.</p>
+          </article>
+        </div>
+        <p class="small">I'll send the forms with your preview gallery, or <a href={link('/contact?type=other')}>ask for them</a> any time.</p>
+      </li>
+      <li id="privacy">
+        <h2 class="h-sub">Privacy</h2>
+        <ul>
+          <li>Game galleries are private links, sent only to the families in them, with watermarked previews.</li>
+          <li>Nothing on this website names an athlete. Names, numbers and schools never appear together publicly.</li>
+          <li>I don't photograph or share injuries, changing areas or private team moments.</li>
+          <li>Original files and your contact details are stored securely, and only used to deliver your order.</li>
+          <li>You can withdraw marketing permission at any time.</li>
+        </ul>
+      </li>
+      <li id="licence">
+        <h2 class="h-sub">What you're buying</h2>
+        <p>
+          {site.name} keeps the copyright in every photo and video. Your purchase comes with a
+          personal-use licence: download, print, share with family and friends, and post on your
+          own social media. Selling the photos, or using them in advertising or for a brand, needs
+          written permission first.
+        </p>
+      </li>
+      <li id="removal">
+        <h2 class="h-sub">Photo removal</h2>
+        <p>
+          If you see a photo of yourself or your child here or on Instagram and want it gone,
+          tell me and I'll take it down, no questions asked, usually within 48 hours.
+        </p>
+        <p><a class="pill pill-solid" href={link('/contact?type=removal')}>Request a removal</a></p>
+      </li>
+    </ol>
+  </section>
+  <Footer slot="footer" />
+</BaseLayout>

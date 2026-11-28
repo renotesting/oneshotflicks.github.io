@@ -1,0 +1,29 @@
+---
+import { DELIVERY_TIME } from '../data/catalogue.js';
+import { link } from '../site.js';
+
+const steps = [
+  { title: 'Approved game', text: 'I only cover games and tournaments where the school or organizer has said yes, either for photos or on video.' },
+  { title: 'Private preview', text: 'Families get a private, watermarked preview of the photos or footage. Nothing is posted publicly.' },
+  { title: 'Choose and pay', text: 'Pick a package on the order form and pay by Interac e-transfer.' },
+  { title: 'Delivery', text: `Full-resolution photos or your reel by private download link within ${DELIVERY_TIME}.` }
+];
+---
+
+<section class="block" id="how" aria-labelledby="how-heading">
+  <header class="block-head">
+    <p class="label">04 / How it works</p>
+    <h2 id="how-heading">From the bleachers to your phone</h2>
+  </header>
+  <ol class="flow">
+    {steps.map((step) => (
+      <li>
+        <h3>{step.title}</h3>
+        <p>{step.text}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="block-cta small">
+    Parents: here's <a href={link('/families')}>how consent, privacy and photo removal work</a>.
+  </p>
+</section>

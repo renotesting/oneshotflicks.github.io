@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { whatsappUrl } from '../scripts/whatsapp.js';
+import { link, site } from '../site.js';
+---
+
+<BaseLayout
+  title={`Order or book | ${site.name}`}
+  description={`Order game-day photos, book athlete portraits or team coverage, or request a photo removal from ${site.name}.`}
+>
+  <Navbar slot="header" />
+  <section class="page">
+    <header class="block-head">
+      <p class="label">Order &amp; book</p>
+      <h1>Order or book</h1>
+      <p class="block-lead">
+        Order from a game gallery, book a session or team package, or ask a question. I'll
+        reply by email with next steps and e-transfer details.
+        {whatsappUrl && (
+          <Fragment> Quick question? <a href={whatsappUrl} target="_blank" rel="noopener">Message me on WhatsApp</a>.</Fragment>
+        )}
+      </p>
+    </header>
+    <div class="panel">
+      <ContactSection />
+    </div>
+    <p class="small">See <a href={link('/packages')}>packages and prices</a> and <a href={link('/families')}>how consent and privacy work</a>.</p>
+  </section>
+  <Footer slot="footer" />
+</BaseLayout>

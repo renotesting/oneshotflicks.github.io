@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero.jpg';
+import { link, site } from '../site.js';
+import { DELIVERY_TIME } from '../data/catalogue.js';
+---
+
+<section class="intro">
+  <div class="intro-copy">
+    <p class="label">
+      <span class="rec" aria-hidden="true"></span>
+      Sports photo &amp; video · {site.location}
+    </p>
+    <h1>
+      Your game.<br /><em>In one shot.</em>
+    </h1>
+    <p class="intro-text">
+      Game-day photos, highlight reels and athlete portraits for Calgary high-school
+      athletes and their families. Private galleries, delivered in {DELIVERY_TIME}.
+    </p>
+    <div class="intro-actions">
+      <a class="pill pill-solid" href={link('/packages')}>See packages</a>
+      <a class="pill" href={link('/contact')}>Order or book</a>
+    </div>
+  </div>
+  <figure class="intro-frame">
+    <Image
+      src={heroImage}
+      widths={[640, 1024, 1400]}
+      sizes="(max-width: 900px) 100vw, 55vw"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+    />
+    <figcaption class="frame-meta">
+      <span>FRAME 01</span><span>70–200mm · f/2.8 · 1/1000</span>
+    </figcaption>
+  </figure>
+</section>

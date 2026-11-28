@@ -1,0 +1,27 @@
+---
+// Lists only the channels that are filled in (src/site.js, PUBLIC_WHATSAPP_NUMBER).
+import { site } from '../site.js';
+import { whatsappUrl } from '../scripts/whatsapp.js';
+
+const channels = [
+  site.instagram && { href: site.instagram, label: 'Instagram' },
+  site.facebook && { href: site.facebook, label: 'Facebook' },
+  site.tiktok && { href: site.tiktok, label: 'TikTok' },
+  whatsappUrl && { href: whatsappUrl, label: 'WhatsApp' },
+  site.email && { href: `mailto:${site.email}`, label: site.email }
+].filter(Boolean);
+---
+
+{channels.length > 0 && (
+  <ul class="channels">
+    {channels.map((channel) => (
+      <li>
+        <a
+          href={channel.href}
+          target={channel.href.startsWith('mailto:') ? undefined : '_blank'}
+          rel={channel.href.startsWith('mailto:') ? undefined : 'noopener'}
+        >{channel.label}</a>
+      </li>
+    ))}
+  </ul>
+)}
