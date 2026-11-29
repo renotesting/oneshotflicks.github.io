@@ -35,14 +35,14 @@ Copy `.env.example` to `.env` for local builds. For the live site, open the repo
 
 Everything here is visible to visitors in the built site, so never put a password or secret key in these settings.
 
-| Variable | What it does | Example |
-|----------|--------------|---------|
-| `PUBLIC_FORMSPREE_FORM_ID` | Formspree form ID, the part after `/f/` in the form endpoint. Empty shows Instagram and other links instead of the order form | `xyzabcd` |
-| `PUBLIC_RECAPTCHA_SITE_KEY` | Google reCAPTCHA v2 checkbox **site** key, shown on the order form. The secret key goes only in Formspree. Leave empty if reCAPTCHA is off for the form | `6Lc...` |
-| `PUBLIC_NEWSLETTER_FORM_URL` | Brevo hosted signup form link, `https://` only. Empty shows "signup opens soon" | `https://xxxx.sibforms.com/serve/...` |
-| `PUBLIC_WHATSAPP_NUMBER` | WhatsApp number with country code, digits only. Empty hides the chat button | `1403xxxxxxx` |
-| `PUBLIC_GTM_ID` | Optional Google Tag Manager ID | `GTM-XXXX` |
-| `PUBLIC_GA_ID` | Optional Google Analytics ID | `G-XXXX` |
+| Variable                     | What it does                                                                                                                                            | Example                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `PUBLIC_FORMSPREE_FORM_ID`   | Formspree form ID, the part after `/f/` in the form endpoint. Empty shows Instagram and other links instead of the order form                           | `xyzabcd`                             |
+| `PUBLIC_RECAPTCHA_SITE_KEY`  | Google reCAPTCHA v2 checkbox **site** key, shown on the order form. The secret key goes only in Formspree. Leave empty if reCAPTCHA is off for the form | `6Lc...`                              |
+| `PUBLIC_NEWSLETTER_FORM_URL` | Brevo hosted signup form link, `https://` only. Empty shows "signup opens soon"                                                                         | `https://xxxx.sibforms.com/serve/...` |
+| `PUBLIC_WHATSAPP_NUMBER`     | WhatsApp number with country code, digits only. Empty hides the chat button                                                                             | `1403xxxxxxx`                         |
+| `PUBLIC_GTM_ID`              | Optional Google Tag Manager ID                                                                                                                          | `GTM-XXXX`                            |
+| `PUBLIC_GA_ID`               | Optional Google Analytics ID                                                                                                                            | `G-XXXX`                              |
 
 `SITE` and `BASE_PATH` are set by the deploy workflow from GitHub Pages itself; don't add them as variables.
 
@@ -66,7 +66,7 @@ With reCAPTCHA on, Formspree rejects messages sent from the page's script unless
 
 1. Sign up at brevo.com and create a contact list for the newsletter.
 2. Add a sender. Brevo rejects free-mail senders such as `@gmail.com` or `@hotmail.com`, so either use an address on your own domain (after authenticating it under **Senders, Domains & Dedicated IPs → Domains**) or Brevo's free sending domain until you have one.
-3. Under **Contacts → Forms**, create a subscription form that adds people to that list. On its **Confirmations** step choose **Double confirmation email**, which Canada's anti-spam law (CASL) expects for consent.
+3. Under **Marketing → Forms**, create a subscription form that adds people to that list. On its **Confirmations** step choose **Double confirmation email**, which Canada's anti-spam law (CASL) expects for consent.
 4. On the **Share** step, save and publish, then copy the form's shared link (the hosted page, not the embed code). That's `PUBLIC_NEWSLETTER_FORM_URL`.
 5. Test with a new address: a contact is only added after the link in the confirmation email is clicked.
 6. Send newsletters from **Campaigns**. Every campaign must include an unsubscribe link and a mailing address (CASL).
@@ -123,11 +123,11 @@ The site lives at **https://www.oneshotflicks.ca**, set in the **Custom domain**
 
 DNS is at Porkbun (registered with email forwarding). The records the site needs:
 
-| Host | Type | Answer |
-|------|------|--------|
-| `www` | CNAME | `renotesting.github.io` |
-| *(blank)* | A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (four records) |
-| *(blank)* | AAAA | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` (four records) |
+| Host      | Type  | Answer                                                                                                    |
+| --------- | ----- | --------------------------------------------------------------------------------------------------------- |
+| `www`     | CNAME | `renotesting.github.io`                                                                                   |
+| _(blank)_ | A     | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (four records)                 |
+| _(blank)_ | AAAA  | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` (four records) |
 
 GitHub's error page may suggest pointing `www` at `www.renofitness.ca`. Use `renotesting.github.io` instead, which is what GitHub's documentation says and keeps this site independent of RenoFitness's DNS.
 
