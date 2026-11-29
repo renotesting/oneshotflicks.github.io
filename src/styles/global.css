@@ -727,7 +727,7 @@ em {
   border: 0;
 }
 
-.field > span,
+.field > span:not(.field-error),
 .field legend {
   font: 0.72rem var(--font-mono);
   letter-spacing: 0.14em;
@@ -1015,4 +1015,28 @@ em {
 
 .package h4 {
   margin: 0.5rem 0 0;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status:focus {
+  outline: none;
+}
+
+.field [aria-invalid="true"] {
+  border-bottom: 2px solid var(--error);
+}
+
+.field-error {
+  font-weight: 500;
+}
+
+/* Error text inside a field label must not pick up the label styling above. */
+.field > .field-error {
+  font: 500 0.875rem var(--font-body);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--error);
 }

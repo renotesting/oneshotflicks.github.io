@@ -115,13 +115,25 @@ First time:
 2. Add the repository variables from the table above.
 3. Push to `master` and follow the run in the **Actions** tab.
 
-Because the repository belongs to the `renotesting` account, the site is served at https://renotesting.github.io/oneshotflicks.github.io/ until a custom domain is added. The workflow reads the address from Pages, so links work at either address without code changes.
+The workflow reads the address from Pages, so links work without code changes. Whenever the custom domain changes, re-run the deploy from the **Actions** tab, or the site keeps the old address in its links.
 
-### Adding a custom domain later
+### Domain
 
-1. Buy the domain, then enter it (for example `www.oneshotflicks.ca`) in the **Custom domain** box under **Settings → Pages**.
-2. At the domain's DNS provider, point `www` (CNAME) to `renotesting.github.io`, and the bare domain (`@`) to GitHub's A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-3. Re-run the deploy so canonical and social links use the new domain, and turn on **Enforce HTTPS** once the certificate is ready.
+The site lives at **https://www.oneshotflicks.ca**, set in the **Custom domain** box under **Settings → Pages**. Without it, the repository would be served under the account's main domain (`www.renofitness.ca/oneshotflicks.github.io/`), because the `renotesting` account's user site has its own custom domain.
+
+DNS is at Porkbun (registered with email forwarding). The records the site needs:
+
+| Host | Type | Answer |
+|------|------|--------|
+| `www` | CNAME | `renotesting.github.io` |
+| *(blank)* | A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (four records) |
+| *(blank)* | AAAA | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` (four records) |
+
+GitHub's error page may suggest pointing `www` at `www.renofitness.ca`. Use `renotesting.github.io` instead, which is what GitHub's documentation says and keeps this site independent of RenoFitness's DNS.
+
+Porkbun's parking records (`ALIAS` and `CNAME` pointing to `pixie.porkbun.com`) must stay deleted. Leave the MX and `v=spf1` TXT records (email forwarding) and the Brevo records (`brevo-code` TXT, `brevo1`/`brevo2._domainkey` CNAMEs, `_dmarc` TXT) in place. In Porkbun's **Host** field, type only the part before the domain; Porkbun adds `oneshotflicks.ca` itself.
+
+After a DNS change, **Check again** under Settings → Pages; GitHub then issues the HTTPS certificate, which can take up to a day, and **Enforce HTTPS** can be turned on once it's ready.
 
 ## License
 

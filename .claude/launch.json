@@ -15,9 +15,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "run",
-        "preview"
+        "preview",
+        "--",
+        "--port",
+        "4330"
       ],
-      "port": 4321
+      "port": 4330
     }
   ]
 }

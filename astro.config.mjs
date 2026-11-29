@@ -4,7 +4,7 @@ import preact from '@astrojs/preact';
 // SITE and BASE_PATH are set by the deploy workflow from GitHub Pages' own settings, so the
 // build matches wherever Pages serves it: a custom domain (no base path) or the default
 // https://<account>.github.io/<repo>/ address. Locally they default to the root.
-const site = process.env.SITE || 'https://renotesting.github.io';
+const site = process.env.SITE || 'https://www.oneshotflicks.ca';
 const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
