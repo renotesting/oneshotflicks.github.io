@@ -17,6 +17,8 @@ const MESSAGE_PROMPTS = {
 
 const EMPTY = { type: 'order', role: ROLES[0], name: '', email: '', phone: '', sport: '', pkg: packages[0].id, message: '' };
 
+const FIELD_LABELS = { name: 'Your name', email: 'Email', message: 'Details', captcha: 'Robot check' };
+
 const typeLabel = (id) => inquiryTypes.find((type) => type.id === id)?.label || id;
 
 export default function ContactForm() {
@@ -30,6 +32,15 @@ export default function ContactForm() {
   const [captchaState, setCaptchaState] = useState('loading');
   const captchaBox = useRef(null);
   const captchaWidget = useRef(null);
+  const statusBox = useRef(null);
+
+  // Bring the result into view: the button is often at the bottom of a long form on a phone.
+  useEffect(() => {
+    if ((error || success) && statusBox.current) {
+      statusBox.current.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      statusBox.current.focus({ preventScroll: true });
+    }
+  }, [error, success]);
 
   const update = (key) => (event) => setFields((current) => ({ ...current, [key]: event.target.value }));
 
@@ -94,7 +105,11 @@ export default function ContactForm() {
     const token = recaptchaSiteKey ? captchaToken() : '';
     if (recaptchaSiteKey && captchaState === 'ready' && !token) nextErrors.captcha = CAPTCHA_MESSAGES.unticked;
     setFieldErrors(nextErrors);
-    if (Object.keys(nextErrors).length) return;
+    if (Object.keys(nextErrors).length) {
+      // Name every problem here too: the red text under each field is easy to miss on a long form.
+      setError(Object.entries(nextErrors).map(([key, message]) => `${FIELD_LABELS[key]}: ${message}`).join(' '));
+      return;
+    }
     if (recaptchaSiteKey && captchaState !== 'ready') {
       setError(captchaState === 'blocked' ? CAPTCHA_MESSAGES.blocked : 'The "I\'m not a robot" check is still loading. Try again in a moment.');
       return;
@@ -134,14 +149,13 @@ export default function ContactForm() {
       }
       setError(recaptchaSiteKey ? CAPTCHA_MESSAGES.rejected : CAPTCHA_MESSAGES.notSetUp);
     } else {
+      console.warn('Formspree did not accept the message:', result);
       setError(result.message);
     }
   }
 
   return (
     <form class="inquiry" onSubmit={onSubmit} noValidate>
-      {error && <p class="notice notice-error" role="alert">{error}</p>}
-      {success && <p class="notice notice-ok" role="status">{success}</p>}
       <fieldset class="field chips">
         <legend>What do you need?</legend>
         {inquiryTypes.map((type) => (
@@ -154,7 +168,7 @@ export default function ContactForm() {
       <div class="inquiry-row">
         <label class="field">
           <span>Your name</span>
-          <input type="text" name="name" value={fields.name} onInput={update('name')} autocomplete="name" maxlength="100" />
+          <input type="text" name="name" aria-invalid={fieldErrors.name ? 'true' : undefined} value={fields.name} onInput={update('name')} autocomplete="name" maxlength="100" />
           {fieldErrors.name && <span class="field-error">{fieldErrors.name}</span>}
         </label>
         <label class="field">
@@ -170,7 +184,7 @@ export default function ContactForm() {
       <div class="inquiry-row">
         <label class="field">
           <span>Email</span>
-          <input type="email" name="email" value={fields.email} onInput={update('email')} autocomplete="email" maxlength="254" />
+          <input type="email" name="email" aria-invalid={fieldErrors.email ? 'true' : undefined} value={fields.email} onInput={update('email')} autocomplete="email" maxlength="254" />
           {fieldErrors.email && <span class="field-error">{fieldErrors.email}</span>}
         </label>
         <label class="field">
@@ -205,7 +219,7 @@ export default function ContactForm() {
       )}
       <label class="field">
         <span>Details</span>
-        <textarea name="message" rows="5" value={fields.message} onInput={update('message')} maxlength="5000" placeholder={MESSAGE_PROMPTS[fields.type]}></textarea>
+        <textarea name="message" rows="5" aria-invalid={fieldErrors.message ? 'true' : undefined} value={fields.message} onInput={update('message')} maxlength="5000" placeholder={MESSAGE_PROMPTS[fields.type]}></textarea>
         {fieldErrors.message && <span class="field-error">{fieldErrors.message}</span>}
       </label>
       <input
@@ -229,6 +243,11 @@ export default function ContactForm() {
       <button class="pill pill-solid" type="submit" disabled={loading}>
         {loading ? 'Sending…' : isRemoval ? 'Send removal request' : isOrder ? 'Send order' : 'Send'}
       </button>
+      {/* Next to the button, where the visitor is looking, and scrolled into view when it changes. */}
+      <div ref={statusBox} tabindex="-1" class="form-status">
+        {error && <p class="notice notice-error" role="alert">{error}</p>}
+        {success && <p class="notice notice-ok" role="status">{success}</p>}
+      </div>
     </form>
   );
 }
