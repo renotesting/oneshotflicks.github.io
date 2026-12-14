@@ -12,7 +12,9 @@ export const site = {
   facebook: '',
   tiktok: '',
   // Used in the copyright line.
-  since: 2026
+  since: 2026,
+  // Website design credit in the footer. Add a url to make the name a link.
+  designer: { name: 'Reno Studio Inc.', url: 'https://www.renofitness.ca' }
 };
 
 // Prefixes a site path with the base path, so links work at both

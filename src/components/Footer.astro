@@ -29,6 +29,15 @@ const years = year > site.since ? `${site.since}–${year}` : `${site.since}`;
         <p>Season schedules, new products and launch offers, a few times a year. <a href={link('/subscribe')}>Subscribe</a></p>
       </div>
     </div>
-    <p class="colophon-meta">&copy; {years} {site.name}. Photos are shared with permission and may not be reused.</p>
+    <div class="colophon-meta">
+      <p>&copy; {years} {site.name}. Photos are shared with permission and may not be reused.</p>
+      {site.designer?.name && (
+        <p>
+          Website design by {site.designer.url
+            ? <a href={site.designer.url} target="_blank" rel="noopener">{site.designer.name}</a>
+            : site.designer.name}
+        </p>
+      )}
+    </div>
   </div>
 </footer>
