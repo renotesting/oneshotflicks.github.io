@@ -883,7 +883,8 @@ em {
 .colophon-inner {
   max-width: var(--max);
   margin: 0 auto;
-  padding: clamp(3rem, 7vw, 5rem) var(--gutter) 2rem;
+  /* Bottom padding leaves room for the floating WhatsApp button (.chat-fab). */
+  padding: clamp(3rem, 7vw, 5rem) var(--gutter) 6rem;
 }
 
 .colophon-big {
@@ -1039,4 +1040,15 @@ em {
   letter-spacing: normal;
   text-transform: none;
   color: var(--error);
+}
+
+.colophon-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+
+.colophon-meta p {
+  margin: 0;
 }

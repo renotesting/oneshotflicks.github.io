@@ -66,7 +66,7 @@ With reCAPTCHA on, Formspree rejects messages sent from the page's script unless
 
 1. Sign up at brevo.com and create a contact list for the newsletter.
 2. Add a sender. Brevo rejects free-mail senders such as `@gmail.com` or `@hotmail.com`, so either use an address on your own domain (after authenticating it under **Senders, Domains & Dedicated IPs → Domains**) or Brevo's free sending domain until you have one.
-3. Under **Marketing → Forms**, create a subscription form that adds people to that list. On its **Confirmations** step choose **Double confirmation email**, which Canada's anti-spam law (CASL) expects for consent.
+3. Under **Marketing → Forms**, create a subscription form that adds people to that list. On its **Settings - Confirmations** step choose **Double confirmation email**, which Canada's anti-spam law (CASL) expects for consent.
 4. On the **Share** step, save and publish, then copy the form's shared link (the hosted page, not the embed code). That's `PUBLIC_NEWSLETTER_FORM_URL`.
 5. Test with a new address: a contact is only added after the link in the confirmation email is clicked.
 6. Send newsletters from **Campaigns**. Every campaign must include an unsubscribe link and a mailing address (CASL).
